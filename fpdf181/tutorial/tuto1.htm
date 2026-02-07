@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Ejemplo b\xe1sico</title>
+<link type="text/css" rel="stylesheet" href="../fpdf.css">
+</head>
+<body>
+<h1>Ejemplo b\xe1sico</h1>
+Comencemos con el cl\xe1sico ejemplo:
+<div class="source">
+<pre><code>&lt;?php
+<span class="kw">require(</span><span class="str">'fpdf.php'</span><span class="kw">);
+
+</span>$pdf <span class="kw">= new </span>FPDF<span class="kw">();
+</span>$pdf<span class="kw">-&gt;</span>AddPage<span class="kw">();
+</span>$pdf<span class="kw">-&gt;</span>SetFont<span class="kw">(</span><span class="str">'Arial'</span><span class="kw">,</span><span class="str">'B'</span><span class="kw">,</span>16<span class="kw">);
+</span>$pdf<span class="kw">-&gt;</span>Cell<span class="kw">(</span>40<span class="kw">,</span>10<span class="kw">,</span><span class="str">'\xa1Hola, Mundo!'</span><span class="kw">);
+</span>$pdf<span class="kw">-&gt;</span>Output<span class="kw">();
+</span>?&gt;</code></pre>
+</div>
+<p class='demo'><a href='tuto1.php' target='_blank' class='demo'>[Demo]</a></p>
+Despu\xe9s de incluir el fichero de la clase, creamos el objeto FDPF.
+El <a href='../doc/__construct.htm'>constructor</a> se usa aqu\xed con sus valores por defecto: las p\xe1ginas son de tama\xf1o a4
+alargado y la unidad de medida es el mil\xedmetro. Se podr\xeda haber declarado expl\xedcitamente con:
+<div class="source">
+<pre><code>$pdf <span class="kw">= new </span>FPDF<span class="kw">(</span><span class="str">'P'</span><span class="kw">,</span><span class="str">'mm'</span><span class="kw">,</span><span class="str">'A4'</span><span class="kw">);
+</span></code></pre>
+</div>
+Es posible usar el formato apaisado (<code>L</code>), otros formatos de p\xe1gina (como <code>A3</code> y
+<code>A5</code>) y otras unidades de medida (<code>pt</code>, <code>cm</code>, <code>in</code>).
+<br>
+<br>
+Por el momento no hemos creado ninguna p\xe1gina, as\xed que
+a\xf1adiremos una con <a href='../doc/addpage.htm'>AddPage()</a>. El origen de coordenadas est\xe1 en la esquina superior izquierda
+y la posici\xf3n actual est\xe1 por defecto situada a 1 cm de los bordes; los m\xe1rgenes pueden cambiarse
+con <a href='../doc/setmargins.htm'>SetMargins()</a>.
+<br>
+<br>
+Antes de que podamos imprimir texto, es obligatorio escoger una fuente con <a href='../doc/setfont.htm'>SetFont()</a>.
+Escogemos Arial en negrita de tama\xf1o 16:
+<div class="source">
+<pre><code>$pdf<span class="kw">-&gt;</span>SetFont<span class="kw">(</span><span class="str">'Arial'</span><span class="kw">,</span><span class="str">'B'</span><span class="kw">,</span>16<span class="kw">);
+</span></code></pre>
+</div>
+Podr\xedamos haber especificado it\xe1lica con I, subrayado con U o normal con una cadena vac\xeda (o
+cualquier combinaci\xf3n de las anteriores). Observe que el tama\xf1o de la fuente se detemina en puntos,
+no en mil\xedmetros (ni en cualquier otra unidad establecida por el usuario); es la \xfanica excepci\xf3n.
+Las otras fuentes incorporadas son Times, Courier, Symbol y ZapfDingbats.
+<br>
+<br>
+Ahora podemos imprimir una celda con <a href='../doc/cell.htm'>Cell()</a>. Una celda es una superficie rectangular, con
+borde si se quiere, que contiene texto. Se imprime en la posici\xf3n actual. Especificamos sus
+dimensiones, el texto (centrado o alineado), si queremos dibujar o no los bordes, y d\xf3nde se
+ubicar\xe1 la posici\xf3n actual despu\xe9s de imprimir la celda (a la derecha, debajo o al principio de la
+siguiente l\xednea). Para a\xf1adir el borde, deberemos hacer esto:
+<div class="source">
+<pre><code>$pdf<span class="kw">-&gt;</span>Cell<span class="kw">(</span>40<span class="kw">,</span>10<span class="kw">,</span><span class="str">'\xa1Hola, Mundo!'</span><span class="kw">,</span>1<span class="kw">);
+</span></code></pre>
+</div>
+Para a\xf1adir una nueva celda a continuaci\xf3n, con el texto centrado e ir a la siguiente l\xednea,
+escribiremos:
+<div class="source">
+<pre><code>$pdf<span class="kw">-&gt;</span>Cell<span class="kw">(</span>60<span class="kw">,</span>10<span class="kw">,</span><span class="str">'Hecho con FPDF.'</span><span class="kw">,</span>0<span class="kw">,</span>1<span class="kw">,</span><span class="str">'C'</span><span class="kw">);
+</span></code></pre>
+</div>
+Nota: el salto de l\xednea puede provocarse tambi\xe9n mediante <a href='../doc/ln.htm'>Ln()</a>.
+Este m\xe9todo le permite especificar adem\xe1s la altura del salto.
+<br>
+<br>
+Finalmente, el documento se cierra y se env\xeda al navegador con <a href='../doc/output.htm'>Output()</a>.
+Tambi\xe9n podr\xedamos haberlo guardado en un fichero.
+<br>
+<br>
+<strong>Cuidado:</strong> en caso de que el PDF se env\xede al navegador, nada m\xe1s debe enviarse, ni antes
+ni despu\xe9s (el m\xe1s m\xednimo espacio en blanco o retorno de carro tambi\xe9n cuenta). Si se env\xeda
+alg\xfan dato antes, obtendr\xe1 el mensaje de error: "Some data has already been output, can't send PDF file".
+Si se env\xeda despu\xe9s, su navegador puede que muestre \xfanicamente una p\xe1gina en blanco.
+</body>
+</html>

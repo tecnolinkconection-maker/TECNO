@@ -1,0 +1,4 @@
+HEAD detached from cd8fc46
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   ajax/planes.php

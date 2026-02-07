@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Cabecera, pie, salto de p\xe1gina e imagen</title>
+<link type="text/css" rel="stylesheet" href="../fpdf.css">
+</head>
+<body>
+<h1>Cabecera, pie, salto de p\xe1gina e imagen</h1>
+Aqu\xed tenemos un ejemplo de dos p\xe1ginas con cabacera, pie de p\xe1gina y logotipo:
+<div class="source">
+<pre><code>&lt;?php
+<span class="kw">require(</span><span class="str">'fpdf.php'</span><span class="kw">);
+
+class </span>PDF <span class="kw">extends </span>FPDF
+<span class="kw">{
+</span><span class="cmt">// Cabecera de p\xe1gina
+</span><span class="kw">function </span>Header<span class="kw">()
+{
+    </span><span class="cmt">// Logo
+    </span>$<span class="kw">this-&gt;</span>Image<span class="kw">(</span><span class="str">'logo_pb.png'</span><span class="kw">,</span>10<span class="kw">,</span>8<span class="kw">,</span>33<span class="kw">);
+    </span><span class="cmt">// Arial bold 15
+    </span>$<span class="kw">this-&gt;</span>SetFont<span class="kw">(</span><span class="str">'Arial'</span><span class="kw">,</span><span class="str">'B'</span><span class="kw">,</span>15<span class="kw">);
+    </span><span class="cmt">// Movernos a la derecha
+    </span>$<span class="kw">this-&gt;</span>Cell<span class="kw">(</span>80<span class="kw">);
+    </span><span class="cmt">// T\xedtulo
+    </span>$<span class="kw">this-&gt;</span>Cell<span class="kw">(</span>30<span class="kw">,</span>10<span class="kw">,</span><span class="str">'Title'</span><span class="kw">,</span>1<span class="kw">,</span>0<span class="kw">,</span><span class="str">'C'</span><span class="kw">);
+    </span><span class="cmt">// Salto de l\xednea
+    </span>$<span class="kw">this-&gt;</span>Ln<span class="kw">(</span>20<span class="kw">);
+}
+
+</span><span class="cmt">// Pie de p\xe1gina
+</span><span class="kw">function </span>Footer<span class="kw">()
+{
+    </span><span class="cmt">// Posici\xf3n: a 1,5 cm del final
+    </span>$<span class="kw">this-&gt;</span>SetY<span class="kw">(-</span>15<span class="kw">);
+    </span><span class="cmt">// Arial italic 8
+    </span>$<span class="kw">this-&gt;</span>SetFont<span class="kw">(</span><span class="str">'Arial'</span><span class="kw">,</span><span class="str">'I'</span><span class="kw">,</span>8<span class="kw">);
+    </span><span class="cmt">// N\xfamero de p\xe1gina
+    </span>$<span class="kw">this-&gt;</span>Cell<span class="kw">(</span>0<span class="kw">,</span>10<span class="kw">,</span><span class="str">'Page '</span><span class="kw">.</span>$<span class="kw">this-&gt;</span>PageNo<span class="kw">().</span><span class="str">'/{nb}'</span><span class="kw">,</span>0<span class="kw">,</span>0<span class="kw">,</span><span class="str">'C'</span><span class="kw">);
+}
+}
+
+</span><span class="cmt">// Creaci\xf3n del objeto de la clase heredada
+</span>$pdf <span class="kw">= new </span>PDF<span class="kw">();
+</span>$pdf<span class="kw">-&gt;</span>AliasNbPages<span class="kw">();
+</span>$pdf<span class="kw">-&gt;</span>AddPage<span class="kw">();
+</span>$pdf<span class="kw">-&gt;</span>SetFont<span class="kw">(</span><span class="str">'Times'</span><span class="kw">,</span><span class="str">''</span><span class="kw">,</span>12<span class="kw">);
+for(</span>$i<span class="kw">=</span>1<span class="kw">;</span>$i<span class="kw">&lt;=</span>40<span class="kw">;</span>$i<span class="kw">++)
+    </span>$pdf<span class="kw">-&gt;</span>Cell<span class="kw">(</span>0<span class="kw">,</span>10<span class="kw">,</span><span class="str">'Imprimiendo l\xednea n\xfamero '</span><span class="kw">.</span>$i<span class="kw">,</span>0<span class="kw">,</span>1<span class="kw">);
+</span>$pdf<span class="kw">-&gt;</span>Output<span class="kw">();
+</span>?&gt;</code></pre>
+</div>
+<p class='demo'><a href='tuto2.php' target='_blank' class='demo'>[Demo]</a></p>
+Este ejemplo hace uso de los m\xe9todos <a href='../doc/header.htm'>Header()</a> y <a href='../doc/footer.htm'>Footer()</a> para procesar las
+cabeceras y pies de p\xe1ginas. Se llaman autom\xe1ticamente. Ya existen en la clase FPDF
+origuinal, pero no hacen nada. Por ello, tenemos que heredar la clase y sobreescribirlos.
+<br>
+<br>
+El logotipo se imprime con el m\xe9todo <a href='../doc/image.htm'>Image()</a> especificando su esquina superior
+izquierda y su anchura. La altura se calcula autom\xe1ticamente respetando las proporciones
+de la imagen.
+<br>
+<br>
+Para imprimir el n\xfamero de p\xe1gina, se le pasa un valor nulo (null) como ancho de la celda. Eso
+significa que la celda se extender\xe1 hasta el margen derecho de la p\xe1gina; puede ser \xfatil centrar
+el texto. El n\xfamero actual de la p\xe1gina se devuelve por el m\xe9todos <a href='../doc/pageno.htm'>PageNo()</a>;
+mientras que el n\xfamero total de p\xe1ginas se obtiene mediante un valor especial de
+<code>{nb}</code> que ser\xe1 sustituido cuando se cierre el documento (suponiendo que
+usted antes utilizara <a href='../doc/aliasnbpages.htm'>AliasNbPages()</a>).
+<br>
+Observe el uso del m\xe9todo <a href='../doc/sety.htm'>SetY()</a> que le permite especificar la posici\xf3n en una
+ubicaci\xf3n absoluta respecto del origen de coordenadas de la p\xe1gina, empezando por
+el principio o por el final.
+<br>
+<br>
+Otra caracter\xedstica interesante se usa en el ejemplo: el salto autom\xe1tico de p\xe1gina. Tan
+pronto como una celda cruza el l\xedmite m\xe1ximo de la p\xe1gina (a 2 cm del final, por defecto),
+se ejecuta un salto y se recupera la fuente. Aunque la cabecera y el pie usan su propia fuente
+(Arial), el cuerpo del documento continua con Times. Este mecanismo autom\xe1tico de recuperaci\xf3n
+tambi\xe9n se aplica a los colores y al ancho de l\xednea. El l\xedmite que fuerza los saltos de p\xe1gina
+puede establecerse con <a href='../doc/setautopagebreak.htm'>SetAutoPageBreak()</a>.
+</body>
+</html>
